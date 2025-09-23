@@ -1,0 +1,100 @@
+@use '../../styles/utils/mixins';
+@use '../../styles/utils/vars';
+
+.titleAndPagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: calc(100% - 16px);
+
+  @include mixins.respond-to('tablet') {
+    width: calc(100% - 24px);
+  }
+
+  @include mixins.respond-to('desktop') {
+    width: 100%;
+  }
+
+  &__pagination {
+    display: flex;
+    gap: 16px;
+  }
+
+  &__button {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    background-color: #3b3e4a;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    &:hover {
+      background-color: vars.$button-color-hover;
+      transform: scale(1.01);
+    }
+
+    &--left {
+      background-image: url('/img/icons/banner-arrow-left.svg');
+    }
+
+    &--right {
+      background-image: url('/img/icons/banner-arrow-right.svg');
+    }
+  }
+
+  &__arrow {
+    display: block;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.product-list {
+  display: flex;
+  flex-direction: column;
+  background-color: vars.$page-background;
+  box-sizing: border-box;
+  min-height: 506px;
+
+  &__list {
+    display: grid;
+    justify-content: space-between;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 439px;
+    height: 439px;
+    overflow: hidden;
+    margin-bottom: 50px;
+    gap: 16px;
+
+    @include mixins.respond-to('tablet') {
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 512px;
+      height: 512px;
+    }
+
+    @include mixins.respond-to('desktop') {
+      grid-template-columns: repeat(auto-fit, minmax(212px, 260px));
+      grid-auto-rows: 510px;
+      height: 510px;
+    }
+
+    @include mixins.respond-to('ultra-large-desktop') {
+      grid-template-columns: repeat(auto-fit, minmax(212px, 272px));
+    }
+  }
+}
+
+.titleAndPagination-title {
+  color: vars.$headLine-text-color;
+  letter-spacing: 0%;
+
+  @include mixins.weigh-size-line-height-text-align(800, 22px, 30.8px, left);
+
+  @include mixins.respond-to('tablet') {
+    letter-spacing: -1%;
+
+    @include mixins.weigh-size-line-height-text-align(800, 32px, 41px, left);
+  }
+}

@@ -1,0 +1,73 @@
+@use '../../styles/utils/mixins';
+@use '../../styles/utils/vars';
+
+.product-details-text-content {
+  display: flex;
+  flex-direction: column;
+  align-items: baseline;
+
+  gap: 64px;
+
+  @include mixins.respond-to('tablet') {
+    flex-direction: row;
+    gap: 17px;
+  }
+
+  &--margin {
+    margin-bottom: 56px;
+  }
+
+  &__about {
+    display: flex;
+    flex-direction: column;
+    margin-top: 56px;
+
+    @include mixins.respond-to('tablet') {
+      max-width: 50%;
+      margin-top: 64px;
+    }
+  }
+}
+
+.description {
+  flex-direction: column;
+
+  &__title {
+    color: vars.$headLine-text-color;
+
+    @include mixins.weigh-size-line-height-text-align(700, 16px, 100%, left);
+
+    @include mixins.respond-to('tablet') {
+      @include mixins.weigh-size-line-height-text-align(700, 20px, 100%, left);
+    }
+  }
+
+  &__paragraph {
+    color: vars.$second-text-color;
+
+    @include mixins.weigh-size-line-height-text-align(600, 14px, 21px, left);
+  }
+}
+
+.tech-specs {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 2;
+  width: 100%;
+
+  @include mixins.respond-to('tablet') {
+    max-width: 50%;
+  }
+}
+
+.about-title {
+  color: vars.$headLine-text-color;
+  padding-bottom: 16px;
+  border-bottom: 2px solid vars.$border-color;
+
+  @include mixins.weigh-size-line-height-text-align(700, 20px, 100%, left);
+
+  @include mixins.respond-to('tablet') {
+    @include mixins.weigh-size-line-height-text-align(800, 22px, 140%, left);
+  }
+}

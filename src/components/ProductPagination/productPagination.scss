@@ -1,0 +1,57 @@
+@use '../../styles/utils/mixins';
+@use '../../styles/utils/vars';
+
+.product-pagination {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+
+  @include mixins.respond-to('ultra-large-desktop') {
+    justify-content: flex-start;
+  }
+}
+
+.product-pagination__item {
+  text-decoration: none;
+  color: vars.$headLine-text-color;
+
+  height: 32px;
+  width: 32px;
+  background-color: vars.$item-background;
+  border-style: none;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  @include mixins.weigh-size-line-height-text-align(800, 14px, 32px, center);
+}
+
+.product-pagination__item--arrow {
+  background-color: vars.$second-button-color;
+}
+
+.product-pagination__item--visibility {
+  visibility: hidden;
+}
+
+.product-pagination__item--left {
+  background-image: url('/img/icons/banner-arrow-left.svg');
+}
+
+.product-pagination__item--right {
+  background-image: url('/img/icons/banner-arrow-right.svg');
+}
+
+.product-pagination__item:hover {
+  background-color: vars.$button-color-hover;
+}
+
+.product-pagination__item--active {
+  background-color: vars.$main-button-color;
+}
+
+.product-pagination--margin {
+  margin-top: 24px;
+  margin-bottom: 64px;
+}

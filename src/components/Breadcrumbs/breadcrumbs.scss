@@ -1,0 +1,37 @@
+@use '../../styles/utils/vars';
+@use '../../styles/utils/mixins';
+
+.breadcrumbs {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  gap: 8px;
+
+  &--margin-top {
+    margin-top: 24px;
+  }
+
+  &__item {
+    display: flex;
+    color: vars.$headLine-text-color;
+    text-decoration: none;
+
+    @include mixins.weigh-size-line-height-text-align(700, 12px, 100%, left);
+
+    &:hover {
+      color: vars.$button-color-hover;
+      transform: scale(1.1);
+    }
+
+    &--active {
+      color: vars.$second-text-color;
+      cursor: default;
+
+      &:hover {
+        color: vars.$second-text-color;
+           transform: scale(1.0);
+      }
+    }
+  }
+}

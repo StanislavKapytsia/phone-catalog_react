@@ -1,3 +1,21 @@
-.starter {
-  font-size: 18px;
+// not empty;
+
+@use 'styles/utils/vars';
+
+html {
+  background-color: red; // for check
+  font-family: Mont, sans-serif;
+}
+
+.App {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: vars.$page-background;
+}
+
+.App__main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }

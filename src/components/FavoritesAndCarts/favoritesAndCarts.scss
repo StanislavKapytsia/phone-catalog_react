@@ -1,0 +1,56 @@
+@use '../../styles/utils/mixins';
+@use '../../styles/utils/vars';
+
+.favorites-and-carts {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border: 1px solid vars.$border-color;
+
+  @include mixins.respond-to('tablet') {
+    position: static;
+  }
+}
+
+.favorites-and-carts__link {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+  width: 50%;
+  position: relative;
+
+  &:hover {
+    background-color: vars.$button-color-hover;
+    transform: scale(1.01);
+  }
+}
+
+.favorites-and-carts__link:nth-child(2) {
+  border-left: 1px solid vars.$border-color;
+}
+
+.favorites-and-carts__counter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: #eb5757;
+  color: vars.$headLine-text-color;
+  border-radius: 50%;
+  padding: 1px;
+  width: 14px;
+  height: 14px;
+  position: absolute;
+  left: 50%;
+  top: 25%;
+  font-size: 9px;
+}
+
+.is-active {
+  border-bottom: 3px solid vars.$button-color-hover;
+  color: vars.$button-color-hover;
+}

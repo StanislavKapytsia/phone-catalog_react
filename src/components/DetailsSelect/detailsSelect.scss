@@ -1,0 +1,15 @@
+@use '../../styles/utils/mixins';
+@use '../../styles/utils/vars';
+
+
+.details-select {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  order: 3;
+
+  @include mixins.respond-to('tablet') {
+    max-width: 320px;
+  }
+}

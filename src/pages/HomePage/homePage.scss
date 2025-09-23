@@ -1,0 +1,36 @@
+@use '../../styles/utils/mixins';
+@use '../../styles/utils/vars';
+
+.container {
+  display: flex;
+  overflow-x: hidden;
+  flex-direction: column;
+
+  @include mixins.respond-to('phone') {
+    padding-inline: 16px;
+  }
+
+  @include mixins.respond-to('tablet') {
+    padding-inline: 24px;
+  }
+
+  @include mixins.respond-to('desktop') {
+    padding-inline: 32px;
+  }
+
+  @include mixins.respond-to('ultra-large-desktop') {
+    padding-inline: 400px;
+  }
+}
+
+.title {
+  color: vars.$headLine-text-color;
+
+  @include mixins.respond-to('phone') {
+    @include mixins.weigh-size-line-height-text-align(800, 32px, 41px, left);
+  }
+
+  @include mixins.respond-to('tablet') {
+    @include mixins.weigh-size-line-height-text-align(800, 48px, 56px, left);
+  }
+}
